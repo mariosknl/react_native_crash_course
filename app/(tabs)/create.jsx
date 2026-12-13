@@ -3,7 +3,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import FormField from "../../components/FormField";
 import CustomButton from "../../components/CustomButton";
 import { useState } from "react";
-import { ResizeMode, Video } from "expo-av";
+import VideoPlayer from "../../components/VideoPlayer";
 import { icons } from "../../constants";
 import * as ImagePicker from 'expo-image-picker';
 import { router } from "expo-router";
@@ -22,7 +22,7 @@ const Create = () => {
 
   const openPicker = async (selectType) => {
     const result = await ImagePicker.launchImageLibraryAsync({
-      mediaTypes: selectType === 'image' ? ImagePicker.MediaTypeOptions.Images : ImagePicker.MediaTypeOptions.Videos,
+      mediaTypes: selectType === "image" ? ["images"] : ["videos"],
       aspect: [4, 3],
       quality: 1
     })
@@ -85,10 +85,10 @@ const Create = () => {
 
           <TouchableOpacity onPress={() => openPicker('video')}>
             {form.video ? (
-              <Video
-                source={{ uri: form.video.uri }}
-                className='w-full h-64 rounded-2xl'
-                resizeMode={ResizeMode.COVER}
+              <VideoPlayer
+                uri={form.video.uri}
+                className="w-full h-64 rounded-2xl"
+                contentFit="cover"
               />
             ) : (
               <View className='w-full h-40 px-4 bg-black-100 rounded-2xl justify-center items-center'>

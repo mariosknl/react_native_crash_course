@@ -14,9 +14,13 @@ import { router } from "expo-router";
 
 const Profile = () => {
   const { user, setUser, setIsLoggedIn } = useGlobalContext()
-  const { data: posts, refetch } = useAppwrite(
-    () => getUserPosts(user.$id)
+  const { data: posts, refetch } = useAppwrite(() =>
+    user?.$id ? getUserPosts(user.$id) : []
   );
+
+  useEffect(() => {
+    refetch();
+  }, [user?.$id]);
 
   const logout = async () => {
     await signOut()
@@ -55,13 +59,13 @@ const Profile = () => {
 
             <InfoBox
               title={user?.username}
-              containerStyle='mt-5'
+              containerStyles='mt-5'
               titleStyles='text-lg'
             />
 
             <View className='mt-5 flex-row'>
               <InfoBox
-                title={posts.length ?? 0}
+                title={posts?.length ?? 0}
                 subtitle='Posts'
                 containerStyles='mr-10'
                 titleStyles='text-xl'

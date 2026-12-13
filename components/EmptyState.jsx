@@ -7,7 +7,7 @@ const EmptyState = ({ title, subtitle }) => {
 	return (
 		<View className="justify-center items-center px-4">
 			<Image
-				souce={images.empty}
+				source={images.empty}
 				className="w-[270px] h-[215px]"
 				resizeMode="contain"
 			/>
