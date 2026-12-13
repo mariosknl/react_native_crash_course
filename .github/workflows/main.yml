@@ -6,8 +6,6 @@ on:
   pull_request:
     branches:
       - main
-      # Stacked PRs that target the SDK 58 alignment branch (before it merges to main).
-      - cursor/align-expo-sdk-58-deps-e962
 
 jobs:
   build_and_test:
@@ -35,8 +33,14 @@ jobs:
       - name: Check Expo dependency versions
         run: npx expo install --check
 
+      - name: Check Expo project health
+        run: npx expo-doctor
+
       - name: Export for web
         run: npx expo export --platform web
 
       - name: Export for Android
         run: npx expo export --platform android
+
+      - name: Export for iOS
+        run: npx expo export --platform ios

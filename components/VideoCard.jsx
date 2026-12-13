@@ -1,7 +1,7 @@
 import { View, Text, Image, TouchableOpacity } from "react-native";
 import { icons } from "../constants";
 import { useState } from "react";
-import { ResizeMode, Video } from "expo-av";
+import VideoPlayer from "./VideoPlayer";
 const VideoCard = ({
   video: {
     title,
@@ -44,17 +44,11 @@ const VideoCard = ({
       </View>
 
       {play ? (
-        <Video
-          source={{ uri: video }}
-          className='w-full h-60 rounded-xl mt-3'
-          resizeMode={ResizeMode.CONTAIN}
-          useNativeControls
-          shouldPlay
-          onPlaybackStatusUpdate={(status) => {
-            if (status.didJustFinish) {
-              setPlay(false)
-            }
-          }}
+        <VideoPlayer
+          uri={video}
+          className="w-full h-60 rounded-xl mt-3"
+          contentFit="contain"
+          onFinish={() => setPlay(false)}
         />
       ) : (
         <TouchableOpacity
