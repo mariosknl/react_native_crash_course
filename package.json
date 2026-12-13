@@ -41,7 +41,7 @@
   "private": true,
   "overrides": {
     "expo-file-system": "$expo-file-system",
-    "cross-spawn": "7.1.2",
+    "cross-spawn": "8.0.0",
     "terser": "5.51.4"
   }
 }
